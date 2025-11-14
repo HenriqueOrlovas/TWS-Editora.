@@ -3,13 +3,11 @@ session_start();
 require_once 'db.php';
 require 'includes/header.php';
 
-// Usuário precisa estar logado
 if (!isset($_SESSION['usuario_id'])) {
     header('Location: login.php?next=pagamento.php');
     exit;
 }
 
-// Carrinho precisa ter itens
 $cart = $_SESSION['cart'] ?? [];
 if (empty($cart)) {
     echo "<section style='text-align:center; margin-top:100px;'>
@@ -20,7 +18,6 @@ if (empty($cart)) {
     exit;
 }
 
-// Cálculo total
 $total = 0;
 foreach ($cart as $item) {
     $total += $item['preco'] * $item['qtd'];

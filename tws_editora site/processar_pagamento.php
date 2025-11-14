@@ -20,8 +20,6 @@ foreach ($_SESSION['cart'] as $item) {
     $total += $item['preco'] * $item['qtd'];
 }
 
-// Aqui poderíamos registrar o pedido em uma tabela futura.
-// Por enquanto, apenas simulamos o pagamento.
 unset($_SESSION['cart']);
 ?>
 

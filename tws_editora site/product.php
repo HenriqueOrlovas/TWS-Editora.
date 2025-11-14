@@ -5,7 +5,6 @@ require 'includes/header.php';
 
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-// Busca o livro pelo ID
 $stmt = $pdo->prepare("SELECT * FROM Livros WHERE IdLivros = ?");
 $stmt->execute([$id]);
 $livro = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -16,7 +15,6 @@ if (!$livro) {
     exit;
 }
 
-// Adicionar ao carrinho
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!isset($_SESSION['usuario_id'])) {
         header('Location: login.php?next=product.php?id=' . $id);
@@ -25,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $opcao = $_POST['opcao'] ?? 'fisico';
     $qtd = max(1, (int)($_POST['quantidade'] ?? 1));
-    $qtd = min($qtd, $livro['Estoque_Liv']); // evita comprar mais que o estoque
+    $qtd = min($qtd, $livro['Estoque_Liv']);
 
     if (!isset($_SESSION['cart'])) $_SESSION['cart'] = [];
 
@@ -66,7 +64,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </h3>
 
     <div style="display:flex; gap:20px; flex-wrap:wrap;">
-        <!-- GALERIA DE IMAGENS -->
         <div style="position:relative; width:260px; overflow:hidden; border-radius:8px;">
             <div class="slider" style="display:flex; transition:transform 0.5s ease;">
                 <?php
@@ -115,12 +112,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </section>
 
 <script>
-// ======== SLIDER AUTOMÁTICO ========
 const slider = document.querySelector('.slider');
 const totalImgs = slider.children.length;
 let index = 0;
 setInterval(() => {
-    index = (index + 1) % totalImgs; // pega o total de imagens dinamicamente
+    index = (index + 1) % totalImgs;
     slider.style.transform = `translateX(-${index * 260}px)`;
 }, 3000);
 </script>

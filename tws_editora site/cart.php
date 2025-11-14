@@ -2,7 +2,6 @@
 session_start();
 require_once 'db.php';
 
-// 🔒 Verifica login obrigatório
 if (!isset($_SESSION['usuario_id'])) {
   header('Location: login.php?next=cart.php');
   exit;
@@ -10,11 +9,9 @@ if (!isset($_SESSION['usuario_id'])) {
 
 require 'includes/header.php';
 
-// 🛒 Inicializa carrinho
 $cart = $_SESSION['cart'] ?? [];
 $total = 0;
 
-// ➖ Remover item completamente
 if (isset($_GET['remove'])) {
   $key = $_GET['remove'];
   if (isset($_SESSION['cart'][$key])) {
@@ -24,7 +21,6 @@ if (isset($_GET['remove'])) {
   exit;
 }
 
-// ➖ Remover uma unidade
 if (isset($_GET['remove_one'])) {
   $key = $_GET['remove_one'];
   if (isset($_SESSION['cart'][$key])) {
@@ -41,11 +37,10 @@ if (isset($_GET['remove_one'])) {
 // 💰 Frete e cupom
 // -------------------------------
 $frete = 12.00;
-$prazo = rand(3, 10); // 3 a 10 dias úteis
+$prazo = rand(3, 10);
 $cupomAplicado = '';
 $desconto = 0;
 
-// Lista de cupons válidos (poderia vir do BD)
 $cuponsValidos = [
   'BEMVINDO5' => 0.05,
   'DESCONTO10' => 0.10,
@@ -54,7 +49,6 @@ $cuponsValidos = [
   'VIP20' => 0.20
 ];
 
-// Verifica cupom enviado
 if (isset($_POST['cupom']) && !empty($_POST['cupom'])) {
   $cupom = strtoupper(trim($_POST['cupom']));
   if (array_key_exists($cupom, $cuponsValidos)) {
@@ -65,7 +59,6 @@ if (isset($_POST['cupom']) && !empty($_POST['cupom'])) {
   }
 }
 
-// 🎁 Cupom automático de primeira compra
 if (!isset($_SESSION['jaComprou']) || $_SESSION['jaComprou'] === false) {
   $desconto = max($desconto, 0.05);
   $_SESSION['jaComprou'] = true;
@@ -107,7 +100,6 @@ if (!isset($_SESSION['jaComprou']) || $_SESSION['jaComprou'] === false) {
       <?php endforeach; ?>
 
       <?php
-      // Frete grátis acima de R$100
       if ($total >= 100) {
         $frete = 0;
       }

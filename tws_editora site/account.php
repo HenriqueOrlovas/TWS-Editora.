@@ -6,7 +6,6 @@ if(!isset($_SESSION['usuario_id'])) {
 }
 require_once 'db.php';
 
-// Ajuste das colunas conforme seu banco
 $stmt = $pdo->prepare("
     SELECT u.*, c.* 
     FROM Usuarios u 

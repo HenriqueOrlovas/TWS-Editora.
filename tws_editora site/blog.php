@@ -1,14 +1,12 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) session_start();
 require 'includes/header.php';
-require 'db.php'; // conexão PDO (define $pdo)
+require 'db.php';
 
-// --- SEÇÕES (3 livros cada, sem repetição) ---
 $mais_comprados_titulos = ['Dom Casmurro', 'Romanceiro da Inconfidência', 'Orgulho e Preconceito'];
 $promocoes_titulos = ['A Hora da Estrela', 'O Alquimista', 'Grande Sertão: Veredas'];
 $lancamentos_titulos = ['1984', 'Harry Potter e a Pedra Filosofal', 'O Iluminado'];
 
-// --- FUNÇÃO PARA BUSCAR LIVROS ---
 function buscarLivros($pdo, $titulos) {
     if (empty($titulos)) return [];
     $titulos = array_values(array_unique($titulos));
@@ -18,7 +16,6 @@ function buscarLivros($pdo, $titulos) {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-// --- FUNÇÃO PARA REMOVER DUPLICATAS ---
 function dedupeLivrosById($livros) {
     $map = [];
     foreach ($livros as $l) {
@@ -28,12 +25,10 @@ function dedupeLivrosById($livros) {
     return array_values($map);
 }
 
-// --- BUSCA E LIMITE DE 3 ---
 $maisComprados = array_slice(dedupeLivrosById(buscarLivros($pdo, $mais_comprados_titulos)), 0, 3);
 $promocoes = array_slice(dedupeLivrosById(buscarLivros($pdo, $promocoes_titulos)), 0, 3);
 $lancamentos = array_slice(dedupeLivrosById(buscarLivros($pdo, $lancamentos_titulos)), 0, 3);
 
-// --- REVIEWS FICTÍCIAS ---
 $reviews = [
     'Dom Casmurro' => '“Uma leitura envolvente e provocante sobre ciúme e memória.” — Ana Ribeiro',
     'Romanceiro da Inconfidência' => '“Poético e histórico, é um retrato lírico do Brasil colonial.” — Carlos M. Silva',
@@ -50,7 +45,6 @@ $reviews = [
 <main class="container" style="margin-top:60px; display:flex; flex-direction:column; align-items:center; gap:20px;">
 
 <?php
-// --- FUNÇÃO PARA RENDERIZAR SEÇÃO ---
 function renderSecao($titulo, $livros, $reviews) {
     echo "<section class='card' style='width:100%; max-width:900px; padding:28px; background:var(--branco); border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.08); text-align:left;'>";
     echo "<h1 style='color:#0096D6; margin:0 0 10px 0;'>".htmlspecialchars($titulo)."</h1>";
@@ -91,7 +85,6 @@ renderSecao('Lançamentos', $lancamentos, $reviews);
 
 </main>
 
-<!-- MODAL -->
 <div id="reviewModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; z-index:1200;">
   <div id="modalInner" style="background:#fff; width:92%; max-width:520px; border-radius:10px; box-shadow:0 10px 40px rgba(0,0,0,0.25); position:relative; padding:18px; display:flex; gap:14px; align-items:flex-start;">
     <button id="closeModal" style="position:absolute; top:8px; left:8px; background:#eee; border:none; width:34px; height:34px; border-radius:8px; cursor:pointer; font-size:16px;">✖</button>

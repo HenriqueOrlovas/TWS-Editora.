@@ -3,10 +3,8 @@ session_start();
 require_once 'db.php';
 require 'includes/header.php';
 
-// --- Captura o termo pesquisado (se houver) ---
 $busca = isset($_GET['q']) ? trim($_GET['q']) : '';
 
-// --- Monta o SQL conforme a busca ---
 if ($busca !== '') {
     $stmt = $pdo->prepare("SELECT * FROM Livros WHERE Titulo_Liv LIKE ? ORDER BY Titulo_Liv");
     $stmt->execute(['%' . $busca . '%']);
@@ -17,11 +15,10 @@ if ($busca !== '') {
 $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<main style="margin-top:100px;"> <!-- distância da navbar -->
+<main style="margin-top:100px;">
   <section style="padding:20px;">
     <h1 style="text-align:center; margin-bottom:25px; color:#0096D6;">🛒 Loja</h1>
 
-    <!-- 🔍 Campo de busca -->
     <form method="get" action="" style="text-align:center; margin-bottom:40px;">
       <input 
         type="text" 
@@ -40,7 +37,6 @@ $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
       <?php endif; ?>
     </form>
 
-    <!-- 🧩 Resultados -->
     <div class="grid" style="display:flex; flex-wrap:wrap; justify-content:center; gap:24px;">
       <?php if(!$livros): ?>
         <p>Nenhum livro encontrado para "<strong><?php echo htmlspecialchars($busca); ?></strong>".</p>

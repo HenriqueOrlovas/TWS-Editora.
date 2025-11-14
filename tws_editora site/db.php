@@ -2,7 +2,7 @@
 $DB_HOST = '127.0.0.1';
 $DB_NAME = 'tws_editora';
 $DB_USER = 'root';
-$DB_PASS = '';
+$DB_PASS = 'root';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$DB_HOST;dbname=$DB_NAME;charset=$charset";

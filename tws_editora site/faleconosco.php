@@ -4,7 +4,6 @@ session_start();
 $sucesso = '';
 $erro = '';
 
-// Se o formulário foi enviado
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome = trim($_POST['nome'] ?? '');
     $email = trim($_POST['email'] ?? '');
@@ -14,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$nome || !$email || !$mensagem) {
         $erro = 'Preencha todos os campos.';
     } else {
-        // Registra no arquivo de log
+
         $log = date('Y-m-d H:i:s') 
                . " | user:" . ($_SESSION['usuario_id'] ?? 'Não logado') 
                . " | nome: $nome | email: $email | assunto: $assunto | mensagem: $mensagem" 

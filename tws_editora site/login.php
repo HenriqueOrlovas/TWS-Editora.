@@ -9,7 +9,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $senha = $_POST['senha'] ?? '';
 
     if ($nome_usuario && $senha) {
-        // Corrigido os nomes das colunas
         $stmt = $pdo->prepare("SELECT * FROM Usuarios WHERE Nome_Usu = ?");
         $stmt->execute([$nome_usuario]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -19,7 +18,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['usuario_nome'] = $user['Nome_Usu'];
             $_SESSION['usuario_tipo'] = $user['Tipo'] ?? 'user';
 
-            // Redireciona para página desejada ou home.php
             $next = $_GET['next'] ?? 'home.php';
             header("Location: $next");
             exit;

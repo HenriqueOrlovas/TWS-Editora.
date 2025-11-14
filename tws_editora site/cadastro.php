@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$nome || !$nome_usuario || !$email || !$senha) {
         $erro = 'Preencha todos os campos.';
     } else {
-        // Verifica se já existe o usuário ou email
+
         $stmt = $pdo->prepare("SELECT IdUsuarios FROM Usuarios WHERE Nome_Usu = ? OR Email_Usu = ?");
         $stmt->execute([$nome_usuario, $email]);
 
@@ -24,12 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $hash = password_hash($senha, PASSWORD_DEFAULT);
             $pdo->beginTransaction();
             try {
-                // Inserir na tabela Usuarios (removido Tipo)
+
                 $s1 = $pdo->prepare("INSERT INTO Usuarios (Nome_Usu, Senha_Usu, Email_Usu) VALUES (?, ?, ?)");
                 $s1->execute([$nome_usuario, $hash, $email]);
                 $id_usuario = $pdo->lastInsertId();
 
-                // Inserir na tabela Clientes
                 $s2 = $pdo->prepare("INSERT INTO Clientes (Nome_Cli, Telefone_Cli, Email_Cli, IdUsuarios) VALUES (?, ?, ?, ?)");
                 $s2->execute([$nome, $telefone, $email, $id_usuario]);
 
