@@ -1,0 +1,591 @@
+/* =========================
+   ESTILO GERAL — TWS Editora
+   ========================= */
+
+   body {
+  padding-top: 5.5rem; /* espaço para a navbar fixa */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+:root {
+  --azul: #072e66;          /* cor principal */
+  --azul-claro: #0d47a1;     /* azul mais claro para hover */
+  --azul-escuro: #031a3a;    /* tom mais escuro */
+  --branco: #ffffff;
+  --cinza: #f5f6f8;
+  --texto: #111;
+  --sombra: rgba(0, 0, 0, 0.05);
+}
+
+/* =========================
+   HEADER E NAVBAR
+   ========================= */
+
+/* HEADER */
+.header {
+  position: relative;
+  display: flex;
+  justify-content: center; /* centraliza logo-nav-container */
+  align-items: center;     /* centraliza verticalmente */
+  padding: 10px 26px;      /* define altura pelo padding */
+  background: var(--azul);
+  box-shadow: 0 4px 10px var(--sombra);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+
+.logo-nav-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0; /* remove deslocamento */
+}
+
+
+/* Logo */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.logo img {
+  height: 48px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+
+.brand {
+  color: var(--branco);
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  font-size: 18px;
+}
+
+/* NAV LINKS CENTRALIZADOS */
+.nav {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.nav a {
+  color: var(--branco);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+.nav a:hover,
+.nav a:focus {
+  background: var(--azul-claro);
+  transform: scale(1.05);
+}
+
+/* RIGHT MENU (CARRINHO / LOGIN / CONTA) */
+.right-menu {
+  position: absolute;
+  top: 14px; /* mesma altura do padding superior */
+  right: 26px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.right-menu .small {
+  color: var(--branco);
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  background: transparent;
+  transition: 0.25s ease;
+}
+
+.right-menu .small:hover {
+  background: var(--azul-claro);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+  .header {
+    flex-direction: column;
+    height: auto;
+    padding: 12px 20px;
+  }
+
+  .logo-nav-container {
+    order: 2;
+  }
+
+  .right-menu {
+    position: relative;
+    top: 0;
+    right: 0;
+    margin-bottom: 10px;
+    justify-content: center;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* MOBILE RESPONSIVO */
+@media (max-width: 900px) {
+  .header {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .right-menu {
+    margin-top: 10px;
+    order: 3;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* BOTÃO CTA (DESTAQUE) */
+.cta {
+  background: var(--branco);
+  color: var(--azul);
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 0;
+  transition: 0.3s ease;
+}
+
+.cta:hover {
+  background: var(--azul-claro);
+  color: var(--branco);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--sombra);
+}
+
+/* MENU MOBILE */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 26px;
+  color: var(--branco);
+  cursor: pointer;
+}
+
+/* =========================
+   CONTEÚDO PRINCIPAL
+   ========================= */
+
+.container {
+  max-width: 1150px;
+  margin: 60px auto; /* ajuste para considerar a navbar */
+  padding: 20px;
+}
+
+/* HERO / PÁGINA INICIAL */
+.inicio {
+  background: linear-gradient(180deg, var(--azul), var(--azul-escuro));
+  color: var(--branco);
+  padding: 70px 40px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 8px 20px var(--sombra);
+}
+
+.inicio h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.inicio p {
+  opacity: 0.95;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.inicio button {
+  background: var(--branco);
+  color: var(--azul);
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.inicio button:hover {
+  background: var(--azul-claro);
+  color: var(--branco);
+  transform: scale(1.05);
+}
+
+/* GRID DE PRODUTOS / CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.card, .produto {
+  background: var(--branco);
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 6px 18px var(--sombra);
+  transition: 0.3s ease;
+}
+
+.card:hover, .produto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.card img, .produto img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* =========================
+   FORMULÁRIOS E INPUTS
+   ========================= */
+
+form {
+  background: var(--branco);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px var(--sombra);
+}
+
+.input, textarea, select {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 10px 0 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  transition: 0.25s ease;
+}
+
+.input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 6px rgba(13, 71, 161, 0.2);
+}
+
+/* =========================
+   FAQ — PERGUNTAS FREQUENTES
+   ========================= */
+
+.pergunta {
+  background: var(--branco);
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px var(--sombra);
+  transition: all 0.25s ease;
+}
+
+.pergunta:hover {
+  background: var(--cinza);
+}
+
+.pergunta p {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.pergunta.ativa p {
+  max-height: 400px;
+  margin-top: 10px;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+  background: var(--azul-escuro);
+  color: var(--branco);
+  text-align: center;
+  padding: 24px 0;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+/* =========================
+   SEÇÕES / BLOCOS DE CONTEÚDO (HOME)
+   ========================= */
+
+.secao {
+  background: var(--cinza);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 14px var(--sombra);
+}
+
+.secao h1,
+.secao h2,
+.secao h3 {
+  color: var(--azul);
+  margin-bottom: 12px;
+}
+
+.secao p {
+  line-height: 1.6;
+  color: var(--texto);
+  margin-bottom: 14px;
+}
+
+/* =========================
+   TABELA DE EQUIPE (HOME)
+   ========================= */
+
+.tabela-equipe {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--branco);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.tabela-equipe th {
+  background: var(--azul);
+  color: var(--branco);
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.tabela-equipe td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabela-equipe tr:hover td {
+  background: #eef2f6;
+}
+
+/* =========================
+   RESPONSIVIDADE
+   ========================= */
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    background: var(--azul);
+    position: absolute;
+    top: 64px;
+    left: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .nav.ativa {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    padding: 12px 20px;
+  }
+
+  .logo {
+    order: 1;
+    align-items: center;
+    width: 100%;
+  }
+
+  .right-menu {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .nav a {
+    padding: 10px 16px;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* =========================
+   LOJA / GRID DE PRODUTOS
+   ========================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.card {
+  background: var(--branco);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 6px 18px var(--sombra);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.card img {
+  width: 180px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.card .price {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.card p {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.card .cta {
+  margin-top: auto; /* força o botão sempre embaixo */
+  padding: 10px 18px;
+  display: inline-block;
+  text-decoration: none;
+  background: var(--azul);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.card .cta:hover {
+  background: var(--azul-claro);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   LANDING PAGE CENTRALIZADA (INDEX)
+   ========================= */
+
+body.landing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #072E66; /* fundo azul só na index */
+  color: var(--branco);
+  text-align: center;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.landing-content {
+  max-width: 600px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column; /* empilha logo, título, texto e botão */
+  align-items: center;    /* centraliza horizontalmente */
+}
+
+.landing-logo {
+  max-width: 150px;
+  margin-bottom: 20px;
+}
+
+.landing-content h1 {
+  font-size: 36px;
+  margin-bottom: 16px;
+}
+
+.landing-content p {
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+
+.landing-cta {
+  background-color: #cfcfcf; /* botão cinza claro */
+  color: var(--azul);
+  font-weight: 700;
+  padding: 14px 36px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.landing-cta:hover {
+  background-color: #bfbfbf;
+}
+
+/* =========================
+   ESTILO INDEX X DEMAIS PÁGINAS
+   ========================= */
+
+body.index {
+  background-color: #072E66; /* fundo azul só na index */
+  color: #ffffff;            /* texto branco */
+}
+
+body.index .cta {
+  background-color: #cfcfcf; /* botão cinza claro */
+  color: #072E66;            /* texto azul do botão */
+}
+
+body.index .cta:hover {
+  background-color: #0d47a1; /* hover azul mais claro */
+  color: #ffffff;             /* texto branco */
+}
+
